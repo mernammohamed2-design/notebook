@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minnie Design · Create Your 2027 Notebook</title>
+<meta name="description" content="Design your own 2027 spiral notebook, flip through it, and make the new year yours.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>✨</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="welcome">
+<div id="doodles" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+<section id="welcome" class="screen in">
+  <img class="brand big" src="assets/art/logo.png" alt="Minnie Design">
+  <h1>Happy New Year <span>2027!</span></h1>
+  <p class="lead">A new year. A new beginning. A new space for your ideas.</p>
+  <button class="btn" data-go="intro">START YOUR EXPERIENCE</button>
+</section>
+
+<section id="intro" class="screen" hidden>
+  <div class="gift" aria-hidden="true"><i class="lid"></i><i class="box"></i></div>
+  <h2>Create Your Own Notebook!</h2>
+  <p class="lead">Your ideas, your colors, your style. It's time to design a notebook that feels uniquely yours.</p>
+  <button class="btn" data-go="personal">LET'S CREATE</button>
+</section>
+
+<section id="personal" class="screen" hidden>
+  <h2>Let's Make It Personal!</h2>
+  <p class="lead">First, tell us a little about yourself.</p>
+  <form id="personalForm" class="card" novalidate>
+    <label class="field" for="name">Your Name</label>
+    <input id="name" type="text" maxlength="28" autocomplete="given-name" placeholder="Write your name" required aria-describedby="nameError">
+    <p class="error" id="nameError" role="alert"></p>
+
+    <span class="field">Your Photo <small>(optional)</small></span>
+    <label id="drop" class="drop">
+      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+      <b>＋ Upload a photo</b><small>JPG, PNG or WEBP</small>
+    </label>
+    <div id="photoPreview" class="preview" hidden>
+      <img id="previewImg" alt="Your uploaded photo">
+      <div>
+        <button type="button" class="link" id="replacePhoto">Replace</button>
+        <button type="button" class="link" id="removePhoto">Remove</button>
+      </div>
+    </div>
+    <p class="error" id="photoError" role="alert"></p>
+    <button class="btn wide" type="submit">NEXT STEP</button>
+    <p class="fine">Your name, photo and design are shared with Minnie Design.</p>
+  </form>
+</section>
+
+<section id="palette" class="screen" hidden>
+  <h2>Pick Your Favorite Color!</h2>
+  <p class="lead">Choose the color that will bring your notebook to life.</p>
+  <fieldset class="card"><legend class="sr">Notebook color</legend><div id="swatches"></div></fieldset>
+  <div class="row">
+    <button class="btn ghost" data-go="personal">Back</button>
+    <button class="btn" id="create" disabled>CREATE MY NOTEBOOK</button>
+  </div>
+</section>
+
+<section id="loading" class="screen" hidden>
+  <div class="sheets" aria-hidden="true"><i></i><i></i><i></i><i></i><b>✦</b><b>♡</b><b>✧</b></div>
+  <h2 class="small">Your notebook is coming to life...</h2>
+  <div class="bar"><i id="progress"></i></div>
+  <div id="loadError" hidden>
+    <p class="error">Something went wrong while making your notebook. Please try again.</p>
+    <button class="btn ghost" data-go="palette">Try again</button>
+  </div>
+</section>
+
+<section id="preview" class="screen" hidden>
+  <header><img class="brand mini" src="assets/art/logo.png" alt="Minnie Design"><button class="link" id="edit">Edit my design</button></header>
+  <div id="stage" aria-label="Your notebook. Tap or drag the pages to flip them."></div>
+  <div class="controls">
+    <button class="round" id="prev" aria-label="Previous page">‹</button>
+    <span id="pageLabel" aria-live="polite">Front cover</span>
+    <button class="round" id="next" aria-label="Next page">›</button>
+  </div>
+  <div class="row tight">
+    <button class="btn small ghost" id="openClose">Open notebook</button>
+    <button class="btn small" id="done" hidden>I'm done ✨</button>
+  </div>
+</section>
+
+<section id="rating" class="screen" hidden>
+  <h2>Your Notebook Is Ready!</h2>
+  <p class="lead">How was your creative experience?</p>
+  <div class="scorebox" aria-live="polite"><span id="score">1</span><em>/10</em></div>
+  <div id="stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+  <p id="taste" class="script reveal">Looks like you've got great taste!</p>
+  <div id="choices" class="row reveal">
+    <button class="btn" id="enjoyed">I JUST ENJOYED THE EXPERIENCE!</button>
+  </div>
+</section>
+
+<section id="thanks" class="screen" hidden>
+  <img class="brand" src="assets/art/logo.png" alt="Minnie Design">
+  <h2>Thank you for being part of our creative little world!</h2>
+  <p class="lead">May 2027 be filled with beautiful ideas, new beginnings, and endless inspiration.</p>
+  <p class="script huge">HAPPY NEW YEAR 2027!</p>
+  <button class="link" id="again">Back to my notebook</button>
+</section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="assets/pages/index.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/book.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
